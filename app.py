@@ -25,8 +25,12 @@ def xem_lop():
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
     pass
-print(dang_ky("L01", "SV001"))
-print(dang_ky("L01", "SV001"))
-print(dang_ky("L99", "SV002"))
+
+
 if __name__ == "__main__":
     print("Đăng ký lớp kỹ năng")
+
+    print("Kiem tra dang ky:")
+    print("SV001 dang ky L01:", dang_ky("L01", "SV001"))
+    print("SV002 dang ky L01:", dang_ky("L01", "SV002"))
+    print("SV003 dang ky L01:", dang_ky("L01", "SV003"))
