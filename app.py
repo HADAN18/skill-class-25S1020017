@@ -90,7 +90,9 @@ if __name__ == "__main__":
     tong = xem_lop()
     print("Tổng học phí cần thu:", tong)
 
-    print("\nKIEM TRA CHUYEN LOP:")
+print("\nKIEM TRA CAC TRUONG HOP CHUYEN LOP:")
+   
+ print("\nKIEM TRA CHUYEN LOP:")
 
 print("SV001 chuyen tu L01 sang L02:",
       chuyen_lop("SV001", "L01", "L02"))
