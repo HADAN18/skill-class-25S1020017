@@ -55,3 +55,7 @@ if __name__ == "__main__":
     print("Danh sach lop:")
     tong = xem_lop()
     print("Tong hoc phi:", tong)
+
+    print("Kiểm tra tổng học phí:")
+    tong = xem_lop()
+    print("Tổng học phí cần thu:", tong)
