@@ -103,3 +103,8 @@ print("SV999 chuyen tu L01 sang L02:",
 
 print("SV001 chuyen tu L99 sang L02:",
       chuyen_lop("SV001", "L99", "L02"))
+print("SV001 chuyen tu L02 sang L03:",
+      chuyen_lop("SV001", "L02", "L03"))
+
+print("SV002 chuyen tu L03 sang L02:",
+      chuyen_lop("SV002", "L03", "L02"))
