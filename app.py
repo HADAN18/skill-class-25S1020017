@@ -37,7 +37,37 @@ def xem_lop():
     return tong_hoc_phi
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
-    pass
+    # Tim lop cu va lop moi
+    lop_cu_obj = None
+    lop_moi_obj = None
+
+    for l in lop:
+        if l["ma"] == lop_cu:
+            lop_cu_obj = l
+        if l["ma"] == lop_moi:
+            lop_moi_obj = l
+
+    # Kiem tra hai lop co ton tai khong
+    if lop_cu_obj is None or lop_moi_obj is None:
+        return False
+
+    # Kiem tra sinh vien co trong lop cu khong
+    if ma_sv not in lop_cu_obj["ds_sv"]:
+        return False
+
+    # Kiem tra sinh vien da co trong lop moi chua
+    if ma_sv in lop_moi_obj["ds_sv"]:
+        return False
+
+    # Kiem tra lop moi con cho khong
+    if len(lop_moi_obj["ds_sv"]) >= lop_moi_obj["si_so"]:
+        return False
+
+    # Thuc hien chuyen lop
+    lop_cu_obj["ds_sv"].remove(ma_sv)
+    lop_moi_obj["ds_sv"].append(ma_sv)
+
+    return True
 
 print(dang_ky("L01", "SV001"))
 print(dang_ky("L01", "SV001"))
@@ -59,3 +89,17 @@ if __name__ == "__main__":
     print("Kiểm tra tổng học phí:")
     tong = xem_lop()
     print("Tổng học phí cần thu:", tong)
+
+    print("\nKIEM TRA CHUYEN LOP:")
+
+print("SV001 chuyen tu L01 sang L02:",
+      chuyen_lop("SV001", "L01", "L02"))
+
+print("SV002 chuyen tu L01 sang L03:",
+      chuyen_lop("SV002", "L01", "L03"))
+
+print("SV999 chuyen tu L01 sang L02:",
+      chuyen_lop("SV999", "L01", "L02"))
+
+print("SV001 chuyen tu L99 sang L02:",
+      chuyen_lop("SV001", "L99", "L02"))
